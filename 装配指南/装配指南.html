@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>应龙号探空火箭 · 装配指南</title>
+<style>
+  :root { --ink:#1a1d24; --muted:#5a6070; --accent:#c2410c; --line:#d8dce4; --bg:#f6f7f9; }
+  * { box-sizing: border-box; }
+  body { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+         color:var(--ink); margin:0; background:var(--bg); line-height:1.75; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; background:#fff; }
+  h1 { font-size: 26px; border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
+  h2 { font-size: 20px; margin-top: 40px; padding-left: 10px; border-left: 5px solid var(--accent); }
+  h3 { font-size: 17px; margin-top: 24px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+  th { background: #eef0f4; }
+  .warn { background:#fff4f0; border:1px solid #f3c2ad; border-radius:6px; padding:12px 16px; margin:16px 0; }
+  .note { background:#f0f6ff; border:1px solid #b9d4f3; border-radius:6px; padding:12px 16px; margin:16px 0; }
+  .step { display:flex; gap:18px; margin: 22px 0; align-items:flex-start; }
+  .step img { width: 300px; border:1px solid var(--line); border-radius:6px; flex-shrink:0; }
+  .step .txt { flex:1; }
+  .stepnum { display:inline-block; background:var(--accent); color:#fff; border-radius:50%;
+             width:28px; height:28px; text-align:center; line-height:28px; font-weight:700; margin-right:8px; }
+  code { background:#eef0f4; padding:1px 5px; border-radius:3px; font-size:13px; }
+  .check li { margin: 4px 0; }
+  @media (max-width:700px){ .step{flex-direction:column} .step img{width:100%} }
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>应龙号探空火箭 · 装配指南</h1>
+<p class="meta">适用方案：可靠性设计 v11 现行方案（装药 5.2 kg · 喉径 φ22 · 总长 1688 mm · 起飞质量 9.27 kg）；马赫达标项 87.55% 未达 97% 判据，恢复方案评审中——飞行放行以《可靠性参考.md》最新口径为准｜本文与《零件清单.csv》《可靠性参考.md》配套使用</p>
+
+<div class="warn">
+<strong>安全警告（阅读后再动手）</strong>
+<ul>
+  <li>KNSB 推进剂浇铸与总装涉及氧化剂-燃料混合与点火器材，须遵守当地法规，未成年人不得独立操作。</li>
+  <li>浇铸时硝酸钾-山梨糖醇熔融液温度约 120–140 °C，需防烫伤；现场禁明火、备灭火器材。</li>
+  <li>发动机总装后必须先做<strong>静态试车</strong>（水平固定、远距离点火），确认推力与燃时后再装箭飞行。</li>
+  <li>发射须在空旷场地、远离人群与禁飞区，通知空管/相关部门按规定执行。</li>
+</ul>
+</div>
+
+<h2>一、工具与耗材准备</h2>
+<ul>
+  <li>加工：车床（堵头/喷管/头锥）、激光或水刀（隔板/尾翼/窗压环/石英片外协）、φ22 H7 铰刀。</li>
+  <li>浇铸：熔胶锅（带温控）、电子秤（精度 1 g）、φ16 芯棒（表面抛光）、脱模剂、真空/振动排泡设备（可选）。</li>
+  <li>装配：内六角扳手、扭矩扳手、卡尺（0.02 mm）、3M DP460 结构胶、乐泰 567、酒精与无尘布。</li>
+  <li>测试：台钳/试车架、点火器、测力传感器（可选）、秒表或高速摄像。</li>
+</ul>
+
+<h2>二、部件与总成对照</h2>
+<table>
+  <tr><th>部件</th><th>数量</th><th>来源</th><th>关键尺寸</th></tr>
+  <tr><td>发动机壳体管</td><td>1</td><td>GB/T 6893 φ65×2.5 铝管</td><td>1.5 m 定尺切割至 1218 mm（内腔需求 1218 mm）</td></tr>
+  <tr><td>头锥</td><td>1</td><td>定制（车削）</td><td>长 200 mm，基径 φ65，尖拱</td></tr>
+  <tr><td>酚醛前堵头</td><td>1</td><td>定制（车削）</td><td>φ60×40 mm，M60×1.5 螺纹 + O 圈槽</td></tr>
+  <tr><td>KNSB 药柱段</td><td>4</td><td>自制浇铸</td><td>浇铸毛坯 φ60/φ16×272 mm×4，端面修磨后 4 段净长合计 1079 mm，加段间 3 道 O 圈缝（各 3 mm）= 装填总长 1088 mm</td></tr>
+  <tr><td>石墨喷管</td><td>1</td><td>定制（车削）</td><td>喉 φ22 / 出口 φ50 / ε=5.17</td></tr>
+  <tr><td>尾翼片</td><td>4</td><td>2 mm 桦木层板激光切</td><td>根弦 80 / 尖弦 50 / 翼展 100 mm</td></tr>
+  <tr><td>隔板 / 窗压环 / 石英窗片</td><td>1/1/2</td><td>定制</td><td>见《零件清单.csv》</td></tr>
+  <tr><td>主降落伞（φ1300 穹顶伞）+ 伞绳</td><td>1</td><td>成品</td><td>Cd≈1.5，伞绳 4 根×3.5 m</td></tr>
+  <tr><td>相机载荷 + 石英观察窗</td><td>1 套</td><td>自备 + 定制</td><td>总重 ≤1.0 kg，窗 φ30×4.5 mm</td></tr>
+</table>
+
+<h2>三、装配步骤</h2>
+
+<div class="step">
+  <img src="图片/步骤1_安装前堵头与壳体管.png" alt="步骤1">
+  <div class="txt"><h3><span class="stepnum">1</span>壳体准备与安装前堵头</h3>
+  <p>将 φ65×2.5 铝管按 <code>1218 mm</code> 下料（自 1.5 m 定尺管切割），切口去毛刺、内壁酒精清洁。酚醛前堵头螺纹处缠绕生料带或涂乐泰 567，旋入壳体一端至端面平齐，堵头 O 圈槽内装入 <code>60×3.55 FKM</code> O 圈。堵头端为<strong>箭体头部方向</strong>（与药柱定位面贴合）。</p></div>
+</div>
+
+<div class="step">
+  <img src="图片/步骤2_浇铸并装入药柱4段.png" alt="步骤2">
+  <div class="txt"><h3><span class="stepnum">2</span>浇铸与装入药柱</h3>
+  <p>按 65:35 质量比熔融 KNSB，浇铸 4 段 φ60/φ16 毛坯（芯棒成形内孔，浇铸密度目标 ≥1.74 g/cm³），冷却 24 h 后脱模、倒角、去飞边，逐段端面修磨至净长约 269.75 mm。装入顺序：从堵头端开始，<strong>每两段之间垫 1 只 O 圈作隔圈</strong>——段间隔圈共 3 只，堵头密封 O 圈 1 只，另备 1 只备用（合计 5 只）。装填总长 1088±3 mm（4 段净长 1079 mm + 段间 3 道缝各约 3 mm）。药柱与壳体内壁为贴壁浇铸配合，不允许存在间隙。</p></div>
+</div>
+
+<div class="step">
+  <img src="图片/步骤3_安装石墨喷管与尾翼.png" alt="步骤3">
+  <div class="txt"><h3><span class="stepnum">3</span>安装喷管与尾翼</h3>
+  <p>石墨喷管（喉 φ22/出口 φ50）从壳体另一端插入，插入深度 90 mm，与药柱端面保留接触或按加工实测微调；外圈用 DP460 结构胶环缝粘接固定（胶接为主，不加径向紧定螺钉以免石墨崩裂，胶层兼作密封）。尾翼 4 片沿壳体外壁均布（间隔 90°），根部用 DP460 粘接并加 M3 螺钉机械连接，<strong>每片绕根弦方向斜置 12°</strong>（产生滚转抑制干扰）。胶固化 ≥24 h。</p></div>
+</div>
+
+<div class="step">
+  <img src="图片/步骤4_载荷舱_相机_观察窗_主伞.png" alt="步骤4">
+  <div class="txt"><h3><span class="stepnum">4</span>载荷舱与回收舱总装（含开伞机关）</h3>
+  <p>在载荷/回收段管（φ65×2×270 mm）上开 φ30 观察窗孔并安装石英窗片（窗压环 + 3×M3 螺钉，窗片与压环间垫硅胶垫）。相机镜头对准观察窗并固定；隔板（φ60×5 mm，<strong>含中心孔 φ10 + 4×φ12 通气孔</strong>）安装在相机舱与伞舱之间，中心孔 φ10 供伞绳/线缆通过，4×φ12 通气孔供开伞燃气贯通（通气孔 45° 方位错开 M3 安装孔）。主伞按"伞顶朝堵头方向"折叠装填入伞舱，伞底部垫耐火棉；伞绳穿过隔板中心孔 φ10 打结系留于隔板（中心孔兼作系留点，隔板无挂钩件），剪断销（4×尼龙 M3×10，计入螺钉备量）连接头锥与回收段。</p>
+  <p><strong>开伞机关安装（顺序执行）</strong>：① 酚醛前堵头顶部药仓（φ25×15 mm）内先装黑火药 3.0 g±10%（用非金属勺压实至 80% 仓深）；② 双 E 型点火头并联插入药粉中心，引线沿壳体内壁走线并用胶带固定，接延时器"开伞"通道；③ 点火头上方填耐火棉 10 g 封仓；④ 相机舱顶部再垫耐火棉 10 g 与伞舱隔离；⑤ 万用表测量点火头回路电阻 1–3 Ω 确认导通，全程接线断电操作。</p>
+  <p><strong>地面开伞测试（发射前数日强制执行）</strong>：全箭装机（不装发动机推进剂），延时器手动触发，先 0.5 g 药量预标定（应不剪断销或仅锥体微移），再 3.0 g 全量验证——4 销全部剪断、头锥分离 1–3 m、主伞顺畅拉出为合格；任一环节不达标，检查通气孔/销紧固力矩/药量后重测，合格前禁止装机飞行。测试后更换耐火棉与剪切销（清单备件 29）。</p></div>
+</div>
+
+<div class="step">
+  <img src="图片/步骤5_总装完成_剖视.png" alt="步骤5">
+  <div class="txt"><h3><span class="stepnum">5</span>全箭总装</h3>
+  <p>发动机段（堵头端朝前）与载荷/回收段对接：壳体对接面涂 DP460 + 6×M3 螺钉周向连接。头锥套入回收段前端，由剪切销保持连接。安装导轨按钮 2 只（间距与 1515 导轨匹配）、接线点火头（发动机内）与延时开伞器（黑火药 3.0 g 于堵头药仓，双点火头并联）。全箭称重确认 <code>9.27±0.15 kg</code>，标记重心位置备查。</p></div>
+</div>
+
+<h2>四、整机参考图</h2>
+<p><img src="图片/整机_侧视标注图.png" alt="侧视标注图" style="max-width:420px;display:block;margin:10px 0">侧视标注图（总长 1688 mm、φ65、喉/出口、尾翼 12° 斜置等关键尺寸）</p>
+<p><img src="图片/整机_剖视图.png" alt="整机分解视图" style="max-width:420px;display:block;margin:10px 0">全箭爆炸分解视图（组件装配关系示意，非剖面渲染；药柱分段、喷管型面、伞舱与相机布置详见各步骤特写图）</p>
+<p><img src="图片/整机外观.png" alt="整机外观" style="max-width:420px;display:block;margin:10px 0">整机外观</p>
+
+<h2>五、开伞机关与增压路径剖面示意</h2>
+<svg viewBox="0 0 760 640" xmlns="http://www.w3.org/2000/svg" style="max-width:520px;display:block;margin:12px auto;font-family:sans-serif">
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#C0392B"/></marker></defs>
+  <text x="380" y="24" text-anchor="middle" font-size="16" font-weight="bold">开伞机关剖面（顶点前延时触发 → 增压 → 销剪 → 锥分离 → 伞出）</text>
+  <!-- 头锥 -->
+  <path d="M290,60 L340,60 Q380,105 380,150 L300,150 L300,60 Z" fill="#D6DBDF" stroke="#7F8C8D"/>
+  <path d="M420,150 L380,150 Q380,105 420,60 L470,60 L470,150 Z" fill="#D6DBDF" stroke="#7F8C8D" transform="scale(-1,1) translate(-800,0)"/>
+  <text x="500" y="75" font-size="13">头锥（剪切销连接）</text>
+  <!-- 剪切销 -->
+  <circle cx="292" cy="160" r="6" fill="#E67E22"/><circle cx="468" cy="160" r="6" fill="#E67E22"/>
+  <text x="500" y="165" font-size="13">4×尼龙剪切销 M3×10（剪断释放）</text>
+  <!-- 伞舱 -->
+  <rect x="300" y="170" width="160" height="120" fill="#FDEBD0" stroke="#B9770E" stroke-dasharray="0"/>
+  <path d="M320,280 Q380,200 440,280" fill="none" stroke="#E67E22" stroke-width="4"/>
+  <path d="M320,280 L380,240 L440,280" fill="#F5B041" opacity="0.5"/>
+  <text x="500" y="235" font-size="13">伞舱：φ1300 主伞（折叠）</text>
+  <text x="500" y="255" font-size="13" fill="#B9770E">伞底垫耐火棉 10 g</text>
+  <!-- 隔板 -->
+  <rect x="300" y="292" width="160" height="10" fill="#5D6D7E"/>
+  <rect x="344" y="292" width="14" height="10" fill="#FDEBD0"/>
+  <rect x="390" y="292" width="14" height="10" fill="#FDEBD0"/>
+  <circle cx="380" cy="297" r="6" fill="#FDEBD0"/>
+  <text x="500" y="300" font-size="13">隔板：中心孔φ10 + 4×φ12 通气孔</text>
+  <!-- 相机舱 -->
+  <rect x="300" y="304" width="160" height="110" fill="#EAF2F8" stroke="#2E86C1"/>
+  <rect x="330" y="330" width="46" height="40" fill="#34495E"/><circle cx="386" cy="350" r="10" fill="#5D6D7E"/>
+  <rect x="322" y="382" width="34" height="20" fill="#2E86C1"/><rect x="366" y="382" width="22" height="20" fill="#2ECC71"/>
+  <text x="500" y="345" font-size="13">相机舱：相机 + 石英窗</text>
+  <text x="500" y="365" font-size="13">延时器（开伞通道）+ 9V 电池</text>
+  <!-- 堵头与药仓 -->
+  <rect x="300" y="414" width="160" height="18" fill="#D5DBDB"/>
+  <rect x="344" y="414" width="72" height="6" fill="#F9E79F"/>
+  <rect x="300" y="432" width="160" height="14" fill="#AAB7B8"/>
+  <rect x="348" y="432" width="64" height="14" fill="#E74C3C"/>
+  <circle cx="362" cy="439" r="4" fill="#17202A"/><circle cx="398" cy="439" r="4" fill="#17202A"/>
+  <text x="500" y="425" font-size="13">堵头顶面：耐火棉 10 g 封仓</text>
+  <text x="500" y="443" font-size="13">药仓 φ25×15：黑火药 3.0 g±10%</text>
+  <text x="500" y="461" font-size="13">双 E 型点火头并联（深色圆点）</text>
+  <!-- 发动机上端 -->
+  <rect x="300" y="446" width="160" height="30" fill="#BDC3C7" stroke="#7F8C8D"/>
+  <text x="380" y="495" text-anchor="middle" font-size="13" fill="#555">发动机壳体上端（堵头 M60×1.5 螺接）</text>
+  <!-- 增压路径箭头 -->
+  <g stroke="#C0392B" stroke-width="3" fill="none">
+    <path d="M380,440 L380,420" marker-end="url(#arr)"/>
+    <path d="M380,412 L380,310" marker-end="url(#arr)"/>
+    <path d="M380,300 L380,178" marker-end="url(#arr)"/>
+    <path d="M380,168 L380,120" marker-end="url(#arr)"/>
+  </g>
+  <text x="120" y="330" font-size="14" fill="#C0392B" font-weight="bold">燃气增压路径</text>
+  <text x="120" y="352" font-size="12" fill="#C0392B">药仓 → 相机舱 → 通气孔 → 伞舱</text>
+  <text x="120" y="372" font-size="12" fill="#C0392B">ΔP≈0.42–0.7 MPa（需求 330 kPa）</text>
+  <text x="60" y="556" font-size="12" fill="#555">时序：燃尽 T+2.38 s → 延时整定 → 顶点前触发开伞通道 → 双点火头引燃</text>
+  <text x="60" y="576" font-size="12" fill="#555">→ 增压剪销 → 锥分离(约15 m/s) → 主伞拉出 → 全箭稳定下降 5.72 m/s</text>
+</svg>
+
+<h2>六、关键参数与公差核对表</h2>
+<table>
+  <tr><th>项目</th><th>目标值</th><th>允许偏差</th><th>测量方式</th></tr>
+  <tr><td>装药量</td><td>5.2 kg</td><td>±0.8%</td><td>浇铸前逐段称重</td></tr>
+  <tr><td>喉径</td><td>φ22.00 mm</td><td>±0.08 mm</td><td>塞规/卡尺（铰刀保证）</td></tr>
+  <tr><td>芯径</td><td>φ16.00 mm</td><td>±0.25 mm</td><td>卡尺（芯棒直径保证）</td></tr>
+  <tr><td>药柱总长</td><td>1088 mm</td><td>±3 mm</td><td>装入前测量 4 段之和</td></tr>
+  <tr><td>喷管插入深度</td><td>90 mm</td><td>±2 mm</td><td>深度尺</td></tr>
+  <tr><td>尾翼斜置角</td><td>12°</td><td>±2°</td><td>角度块/量角器</td></tr>
+  <tr><td>起飞质量</td><td>9.27 kg</td><td>±0.15 kg</td><td>整箭称重</td></tr>
+</table>
+
+<h2>七、降低操作复杂度：两种采购/装配模式</h2>
+<table>
+  <tr><th>项目</th><th>标准模式（本指南默认）</th><th>极简模式（推荐首次飞行）</th></tr>
+  <tr><td>头锥</td><td>巴沙木+环氧玻纤自制车削/蒙皮</td><td>外协 3D 打印 PA-CF（壁厚≥2 mm，环氧浸渍气密）——省去车床与蒙皮工序</td></tr>
+  <tr><td>观察窗+相机</td><td>φ30 石英窗×2+窗压环+开孔安装</td><td>取消观察窗与窗压环（省 3 个定制件与开孔工序），相机改为头锥内固定、降级为整机外观录像或取消载荷</td></tr>
+  <tr><td>时序控制</td><td>9V 电池+双延时器+黑火药+端燃药饼（4 件组装）</td><td>成品"双延时电子开伞器套装"（1 件，含点火与抛伞药仓）——省去药饼自制与接线</td></tr>
+  <tr><td>浇铸排泡</td><td>真空/振动设备（可选）</td><td>分段慢浇+振动棒贴壁振捣即可</td></tr>
+</table>
+<p>极简模式减少 6 个定制/组装件与约 40% 的装配工作量；可靠性结论（壳体强度、弹道、回收）不受影响——取消的均为载荷辅助件。极简模式下的起飞质量降至约 8.4 kg，达标概率进一步升高（质量减轻）。</p>
+
+<h2>八、静态试车与飞行检查单</h2>
+<h3>静态试车</h3>
+<ul class="check">
+  <li>发动机水平固定在试车架，点火线远距离连接，人员撤至 ≥15 m。</li>
+  <li>记录：燃时（目标 2.38±0.2 s）、声音/烟雾正常、壳体无变形泄漏、喷管无堵塞。</li>
+  <li>试车后拆检：药柱残余、喉径烧蚀量（记入下一发 UQ 更新）。</li>
+</ul>
+<h3>飞行日检查单</h3>
+<ul class="check">
+  <li>☐ 喉径复测 φ22.00±0.08 mm；☐ 药柱无裂纹（敲击听音清脆均匀）。</li>
+  <li>☐ 尾翼 4 片牢固、斜置方向一致；☐ 观察窗压环螺钉扭矩到位。</li>
+  <li>☐ 伞折叠到位、剪断销安装、开伞延时器设定正确（燃时 2.38 s 后 + 顶点时间）。</li>
+  <li>☐ 整箭重心标记在尾翼前缘之前 ≥2 倍口径（约 ≥130 mm）；☐ 导轨按钮与导轨适配。</li>
+  <li>☐ 天气：地面风 ≤5 m/s；☐ 发射仰角 80°±2°、方位按《发射场地/发射条件与安全要求.md》；☐ 空域许可确认。</li>
+</ul>
+
+<div class="note">
+<strong>首飞后数据回填</strong>：实测推力曲线、燃时、喉径烧蚀、伞开伞时间回填《可靠性参考.md》§2.1 的 UQ 分布并重算达标概率——这是目前唯一未被实测标定的环节（Isp/燃速）。
+</div>
+
+<p class="meta">本指南基于可靠性设计 v11 与十二轮审核结果编制（发射仰角 80° 口径，第八轮补全开伞机关，第十轮质量勘误与黑火药加倍，第十二轮场地避让勘误：首选发射场改为句容天王镇）；图片由 Blender 1:1 模型渲染，"剖视"图实为爆炸分解视图、仅示意装配关系，开伞机关剖面为矢量示意，制造尺寸以《零件清单.csv》与 STL 文件为准。</p>
+
+</div></body>
+</html>

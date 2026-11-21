@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ec55bf9dda1bf44947e3a085d5063aa9 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_ec55bf9dda1bf44947e3a085d5063aa9" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_ec55bf9dda1bf44947e3a085d5063aa9 = L.map(
+                "map_ec55bf9dda1bf44947e3a085d5063aa9",
+                {
+                    center: [31.447884096211787, 118.95503320864744],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 9,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+
+            
+
+        
+    
+            var tile_layer_7ceb0ffcad82fe37e1f99f2288430a20 = L.tileLayer(
+                "http://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn\u0026size=1\u0026scale=1\u0026style=8\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u00a9 \u9ad8\u5fb7\u5730\u56fe",
+  "subdomains": "1234",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7ceb0ffcad82fe37e1f99f2288430a20.addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            var tile_layer_9d20e450ebbd1ad37a1f34641de9e4cd = L.tileLayer(
+                "http://webst0{s}.is.autonavi.com/appmaptile?style=6\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u00a9 \u9ad8\u5fb7\u5730\u56fe(\u536b\u661f)",
+  "subdomains": "1234",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9d20e450ebbd1ad37a1f34641de9e4cd.addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            var marker_20b002c99a46aa3effc49c56864f9091 = L.marker(
+                [31.740074478021985, 118.86712640188219],
+                {
+}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            var icon_b5754939216c0bab7d0a20ba5d52af5c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_20b002c99a46aa3effc49c56864f9091.bindTooltip(
+                `<div>
+                     禄口国际机场 ZSNJ(民航)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_20b002c99a46aa3effc49c56864f9091.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_20b002c99a46aa3effc49c56864f9091.setIcon(icon_b5754939216c0bab7d0a20ba5d52af5c);
+            
+    
+            var circle_392151f0237790533e7727f2b0059f6d = L.circle(
+                [31.740074478021985, 118.86712640188219],
+                {"bubblingMouseEvents": true, "color": "#1F6FB2", "dash": true, "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1F6FB2", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 55000, "stroke": true, "weight": 3}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            circle_392151f0237790533e7727f2b0059f6d.bindTooltip(
+                `<div>
+                     禄口净空保护区 R=55km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_40afedd93d7060646e51092ee6bc138f = L.marker(
+                [32.377490680620824, 118.80061572895858],
+                {
+}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            var icon_d970b6487e373eaea0b9c937ad0c5f5c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "ban",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_40afedd93d7060646e51092ee6bc138f.bindTooltip(
+                `<div>
+                     六合马鞍机场(空军·军民合用) 禁飞
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_40afedd93d7060646e51092ee6bc138f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_40afedd93d7060646e51092ee6bc138f.setIcon(icon_d970b6487e373eaea0b9c937ad0c5f5c);
+            
+    
+            var circle_24f04d325d58994d6f802487b665f12e = L.circle(
+                [32.377490680620824, 118.80061572895858],
+                {"bubblingMouseEvents": true, "color": "#C0392B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C0392B", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20000, "stroke": true, "weight": 3}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            circle_24f04d325d58994d6f802487b665f12e.bindTooltip(
+                `<div>
+                     军用机场20km缓冲(禁止)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d0d4b81c5792fa73b1c22a59da667d58 = L.marker(
+                [31.100564545841056, 118.6689100968591],
+                {
+}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            var icon_946b3143c6c554c4447cf53bbaab060e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_d0d4b81c5792fa73b1c22a59da667d58.bindTooltip(
+                `<div>
+                     芜宣机场 ZSWA(民航) 净空核心20km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d0d4b81c5792fa73b1c22a59da667d58.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d0d4b81c5792fa73b1c22a59da667d58.setIcon(icon_946b3143c6c554c4447cf53bbaab060e);
+            
+    
+            var circle_be80da1dff5ee0ac29e201f14cd9a719 = L.circle(
+                [31.100564545841056, 118.6689100968591],
+                {"bubblingMouseEvents": true, "color": "#E67E22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#E67E22", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20000, "stroke": true, "weight": 3}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            circle_be80da1dff5ee0ac29e201f14cd9a719.bindTooltip(
+                `<div>
+                     芜宣机场20km净空核心区
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_1150eb4e114859030903800de0e64aae = L.polygon(
+                [[31.61079216944018, 119.14410075630555], [31.610717694695897, 119.18611393259903], [31.629817747879535, 119.18611570630065], [31.62989222167564, 119.14410254689625]],
+                {"bubblingMouseEvents": true, "color": "#B22222", "dash": true, "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B22222", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            polygon_1150eb4e114859030903800de0e64aae.bindTooltip(
+                `<div>
+                     南京农业大学白马基地(教学科研试验田·避让区)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_455170c71768907597ffbcece9219146 = L.marker(
+                [31.593223364820723, 119.10793471450964],
+                {
+}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            var icon_351d5e98a8339c957f50c74f6dd8147a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_455170c71768907597ffbcece9219146.bindTooltip(
+                `<div>
+                     ★首选发射场: 南京溧水·晶桥北-白马南丘陵(全程南京市域)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_455170c71768907597ffbcece9219146.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_455170c71768907597ffbcece9219146.setIcon(icon_351d5e98a8339c957f50c74f6dd8147a);
+            
+    
+            var poly_line_f12bb7a5c55e7d03d17948c4f5c7f10a = L.polyline(
+                [[31.593223364820723, 119.10793471450964], [31.562000694475607, 119.12907116652613]],
+                {"bubblingMouseEvents": true, "color": "#D62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#D62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            poly_line_f12bb7a5c55e7d03d17948c4f5c7f10a.bindTooltip(
+                `<div>
+                     上升走廊 方位150° 仰角80°
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_51145c8c58d7c191d0591eed5baa8872 = L.polygon(
+                [[31.491699082757293, 119.17655474190904], [31.49050469434044, 119.17388936275813], [31.48948812996083, 119.17111791326032], [31.488653463652653, 119.16825152905997], [31.48800403368578, 119.16530172440324], [31.48754242966473, 119.16228034642504], [31.487270482803172, 119.15919952827922], [31.48718925938912, 119.15607164127226], [31.487299057434488, 119.15290924615493], [31.48759940648343, 119.14972504372282], [31.488089070536216, 119.14653182487302], [31.488766054030876, 119.14334242026474], [31.489627610812818, 119.14016964973347], [31.490670256013864, 119.13702627161302], [31.491889780755923, 119.13392493212706], [31.493281269591066, 119.13087811501997], [31.494839120587745, 119.12789809160748], [31.49655706797252, 119.12499687143666], [31.4984282072365, 119.12218615375545], [31.500445022615494, 119.11947727999878], [31.50259941685186, 119.11688118750533], [31.504882743143668, 119.1144083646811], [31.507285839183037, 119.11206880782655], [31.509799063179752, 119.10987197984026], [31.51241233175926, 119.1078267710056], [31.5151151596153, 119.10594146205703], [31.51789670078779, 119.10422368971061], [31.520745791426396, 119.10268041482867], [31.52365099388942, 119.10131789337288], [31.526600642017804, 119.10014165028304], [31.529582887414502, 119.0991564564017], [31.532585746551316, 119.09836630854758], [31.53559714851839, 119.09777441282387], [31.53860498322654, 119.0973831712315], [31.54159714986872, 119.09719417164206], [31.54456160544527, 119.09720818117012], [31.547486413156832, 119.09742514297115], [31.550359790469805, 119.09784417647735], [31.553170156660975, 119.0984635810707], [31.5559061796504, 119.09928084317875], [31.55855682193498, 119.10029264676572], [31.561111385438135, 119.10149488717698], [31.563559555094493, 119.10288268828025], [31.565891440991685, 119.10445042283135], [31.56809761889431, 119.10619173597642], [31.570169168978033, 119.10809957178488], [31.572097712604812, 119.11016620269108], [31.573875446973222, 119.11238326170466], [31.575495177481876, 119.11474177723322], [31.57695034764838, 119.11723221034491], [31.578235066432725, 119.11984449428464], [31.579344132821717, 119.12256807604564], [31.580273057541376, 119.12539195978829], [31.581018081776726, 119.12830475189261], [31.581576192793573, 119.13129470742739], [31.581945136374515, 119.1343497778193], [31.58212342600143, 119.13745765950921], [31.58211034873844, 119.14060584338881], [31.58190596779243, 119.14378166481893], [31.581511121751863, 119.14697235404121], [31.58092742052802, 119.15016508680415], [31.5801572380451, 119.15334703503503], [31.57920370174624, 119.15650541739728], [31.57807067900058, 119.15962754958018], [31.57676276051181, 119.16270089417148], [31.57528524084089, 119.16571310996609], [31.57364409616451, 119.16865210056301], [31.571845959397265, 119.17150606209938], [31.569898092808923, 119.17426352996719], [31.567808358270085, 119.17691342435074], [31.56558518525954, 119.17944509441847], [31.563237536766543, 119.1818483609965], [31.560774873220414, 119.18411355754681], [31.55820711457989, 119.18623156927075], [31.555544600715308, 119.18819387015792], [31.552798050218243, 119.18999255780311], [31.549978517776303, 119.19162038581831], [31.54709735025448, 119.19307079367489], [31.544166141629454, 119.19433793382079], [31.541196686929, 119.19541669592957], [31.53820093533444, 119.19630272815238], [31.535190942610626, 119.1969924552591], [31.532178823033835, 119.19748309357136], [31.529176700993883, 119.19777266260729], [31.526196662451806, 119.19785999337599], [31.523250706439214, 119.19774473327708], [31.52035069678895, 119.19742734757945], [31.51750831428994, 119.19690911747112], [31.51473500946106, 119.1961921346909], [31.512041956140546, 119.19527929277032], [31.509440006087917, 119.19417427493265], [31.506939644795363, 119.19288153871403], [31.504550948704537, 119.19140629738882], [31.502283544022692, 119.18975449829904], [31.500146567329033, 119.18793279820345], [31.498148628157722, 119.18594853577758], [31.49629777373784, 119.18380970140917], [31.494601456062938, 119.18152490444571], [31.493066501452706, 119.1791033380603], [31.491699082757293, 119.17655474190904]],
+                {"bubblingMouseEvents": true, "color": "#E07B00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            polygon_51145c8c58d7c191d0591eed5baa8872.bindTooltip(
+                `<div>
+                     主回收区椭圆 11×9km(沿方位150°)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_456e19acbcbd512eb83510395243440d = L.marker(
+                [31.744458388966656, 119.21786509196865],
+                {
+}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            var icon_de79ad113bb36c588d6e88fb20d0dcff = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_456e19acbcbd512eb83510395243440d.bindTooltip(
+                `<div>
+                     次选(跨市备选): 句容天王镇(方位160°, 发射在镇江句容)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_456e19acbcbd512eb83510395243440d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_456e19acbcbd512eb83510395243440d.setIcon(icon_de79ad113bb36c588d6e88fb20d0dcff);
+            
+    
+            var poly_line_c5c7e337071f4bd1d68e0e294ab1d58e = L.polyline(
+                [[31.744458388966656, 119.21786509196865], [31.68094863747635, 119.24500597830897]],
+                {"bubblingMouseEvents": true, "color": "#2CA02C", "dash": true, "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2CA02C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            poly_line_c5c7e337071f4bd1d68e0e294ab1d58e.bindTooltip(
+                `<div>
+                     次选走廊 方位160°(跨市备选)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6c2687544bd3ad5011d585876dd0aca8 = L.marker(
+                [31.520180780603884, 119.14758622717792],
+                {
+}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            var icon_f971d2ad4f11a7385b53632ffefd5da4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_6c2687544bd3ad5011d585876dd0aca8.bindTooltip(
+                `<div>
+                     红色李巷(红色旅游村·避让)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6c2687544bd3ad5011d585876dd0aca8.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6c2687544bd3ad5011d585876dd0aca8.setIcon(icon_f971d2ad4f11a7385b53632ffefd5da4);
+            
+    
+            var marker_cd513301fcbd3cdeaf8a8fe32a096eac = L.marker(
+                [31.45220669385651, 119.10542174550335],
+                {
+}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            var icon_4d0c7d094f9711ecfc1dbda4bb5f189a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkgreen",
+  "iconColor": "white",
+  "icon": "leaf",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_cd513301fcbd3cdeaf8a8fe32a096eac.bindTooltip(
+                `<div>
+                     桠溪国际慢城核心(高淳·避让)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_cd513301fcbd3cdeaf8a8fe32a096eac.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cd513301fcbd3cdeaf8a8fe32a096eac.setIcon(icon_4d0c7d094f9711ecfc1dbda4bb5f189a);
+            
+    
+            var marker_e366c42d4139b66fc2b51d78e2606a58 = L.marker(
+                [31.289898085395457, 118.82007947754238],
+                {
+}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+        
+    
+            var icon_d35510eef4f967b21d5f10e72cd82190 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "remove",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_e366c42d4139b66fc2b51d78e2606a58.bindTooltip(
+                `<div>
+                     ×弃用: 固城湖西岸(芜宣机场25km+生态红线)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e366c42d4139b66fc2b51d78e2606a58.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e366c42d4139b66fc2b51d78e2606a58.setIcon(icon_d35510eef4f967b21d5f10e72cd82190);
+            
+    
+            var layer_control_b8e48d59f18b4c3cda129abf9b0c51f3_layers = {
+                base_layers : {
+                    "\u9ad8\u5fb7\u77e2\u91cf\u56fe" : tile_layer_7ceb0ffcad82fe37e1f99f2288430a20,
+                    "\u9ad8\u5fb7\u536b\u661f\u56fe" : tile_layer_9d20e450ebbd1ad37a1f34641de9e4cd,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_b8e48d59f18b4c3cda129abf9b0c51f3 = L.control.layers(
+                layer_control_b8e48d59f18b4c3cda129abf9b0c51f3_layers.base_layers,
+                layer_control_b8e48d59f18b4c3cda129abf9b0c51f3_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_ec55bf9dda1bf44947e3a085d5063aa9);
+
+        
+</script>
+</html>
